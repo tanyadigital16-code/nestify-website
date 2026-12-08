@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NESTIFY — AI-Powered Interior Design Studio</title>
+  <meta name="description" content="NESTIFY is an AI-powered interior design platform that redesigns your room around the furniture you already own and your exact budget." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="NESTIFY Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M4 13.5L14 5L24 13.5V23.5C24 24.3284 23.3284 25 22.5 25H5.5C4.67157 25 4 24.3284 4 23.5V13.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M14 11L15.3 14.2L18.5 15.5L15.3 16.8L14 20L12.7 16.8L9.5 15.5L12.7 14.2L14 11Z" fill="#5FA8D3" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>NESTIFY</strong>
+          <small>AI Interior Studio</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#upload" class="nav-link">Upload Room</a>
+        <a href="#styles" class="nav-link">Styles</a>
+        <a href="#furniture" class="nav-link">Keep Furniture</a>
+        <a href="#budget" class="nav-link">Budget Planner</a>
+        <a href="#explore" class="nav-link">Explore</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="currency-pill" role="group" aria-label="Currency Selector">
+          <button type="button" class="currency-btn active" data-currency="INR">₹ INR</button>
+          <button type="button" class="currency-btn" data-currency="USD">$ USD</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="nav-cta-btn">Start Designing</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME / HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg-orb orb-1" aria-hidden="true"></div>
+      <div class="hero-bg-orb orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            AI-Powered Interior Design • EDP Prototype
+          </div>
+
+          <h1 class="hero-title">
+            Design a Home You Love —
+            <span class="accent-italic">Around What You Own.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Upload a photo of your room, choose a serene cream-and-sky aesthetic, keep your existing furniture, and get an instant AI makeover tailored strictly to your budget.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#upload" class="btn btn-primary btn-lg">
+              Launch AI Studio
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="btn btn-secondary btn-lg" id="hero-auto-demo-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Run Instant Demo
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>&lt; 30 sec</strong>
+              <span>AI Concept Preview</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong>Up to 45%</strong>
+              <span>Saved by Reusing Furniture</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong>6 Styles</strong>
+              <span>Real-Time Budget Fit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="comparison-card">
+            <div class="comparison-header">
+              <span class="comp-tag">Interactive Before &amp; After Preview</span>
+              <div class="comp-toggle-btns">
+                <button type="button" class="comp-btn" data-split="100">Before</button>
+                <button type="button" class="comp-btn active" data-split="50">Split</button>
+                <button type="button" class="comp-btn" data-split="0">AI After</button>
+              </div>
+            </div>
+
+            <div class="before-after-container" id="hero-ba-container">
+              <!-- After Image (Bottom layer) -->
+              <img src="assets/hero-room.jpg" alt="NESTIFY AI redesigned cream and light blue living room" class="ba-img ba-after" />
+
+              <!-- Before Image (Clipped Top layer) -->
+              <div class="ba-before-wrap" id="hero-ba-before-wrap">
+                <img src="assets/sample-living-before.jpg" alt="Original plain living room before NESTIFY AI makeover" class="ba-img ba-before" />
+              </div>
+
+              <!-- Slider Handle -->
+              <div class="ba-slider-line" id="hero-ba-line">
+                <div class="ba-handle" aria-label="Drag to compare before and after">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/><path d="M9 18l6-6-6-6" opacity="0"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+                </div>
+              </div>
+
+              <input type="range" min="0" max="100" value="50" class="ba-range-input" id="hero-ba-range" aria-label="Before and after comparison slider" />
+
+              <span class="ba-label ba-label-left">Original Room</span>
+              <span class="ba-label ba-label-right">NESTIFY AI Concept</span>
+            </div>
+
+            <div class="floating-insights">
+              <div class="insight-chip">
+                <span class="chip-dot blue"></span>
+                <span><strong>Kept:</strong> Cream Sofa &amp; Oak Table</span>
+              </div>
+              <div class="insight-chip">
+                <span class="chip-dot cream"></span>
+                <span><strong>Saved:</strong> <span class="dynamic-hero-save">₹38,000</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT US SECTION -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">About NESTIFY</span>
+          <h2 class="section-title">Smarter, Sustainable Interiors for Real Homes &amp; Real Budgets</h2>
+          <p class="section-desc">
+            Traditional interior design forces you to replace everything and blows past your budget. NESTIFY’s AI platform designs around your existing furniture, preferences, and exact spending limit.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card">
+            <div class="step-num">01</div>
+            <div class="about-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+            <h3>Snap &amp; Upload Room</h3>
+            <p>Upload any room photo or pick a sample room. Our visual scanner maps wall tones, natural light, and spatial proportions.</p>
+          </article>
+
+          <article class="about-card">
+            <div class="step-num">02</div>
+            <div class="about-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <h3>Pick Your Aesthetic</h3>
+            <p>Choose from curated styles like Scandinavian Coastal, Modern Minimalist, or Japandi Calm to set the mood and palette.</p>
+          </article>
+
+          <article class="about-card">
+            <div class="step-num">03</div>
+            <div class="about-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4"/><path d="M2 11h20v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/><path d="M6 19v2M18 19v2"/></svg>
+            </div>
+            <h3>Keep Existing Furniture</h3>
+            <p>Select pieces you already own—sofa, bed, desk, or dining table—so AI builds around them and deducts their cost automatically.</p>
+          </article>
+
+          <article class="about-card">
+            <div class="step-num">04</div>
+            <div class="about-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Exact Budget Allocation</h3>
+            <p>Get an itemized plan across paint, lighting, textiles, and accents that stays strictly within your target budget.</p>
+          </article>
+        </div>
+
+        <div class="about-usp-banner">
+          <div class="usp-left">
+            <span class="usp-tag">Built for Our EDP Startup Vision</span>
+            <h3>Why Homeowners, Renters &amp; Students Choose NESTIFY</h3>
+            <p>By prioritizing furniture preservation and smart material swaps, NESTIFY cuts renovation waste and makes cohesive interior styling accessible in seconds.</p>
+          </div>
+          <div class="usp-pillars">
+            <div class="pillar-pill">♻️ Reuse-First Sustainability</div>
+            <div class="pillar-pill">💡 Transparent Cost Breakdown</div>
+            <div class="pillar-pill">🎨 Harmonized Cream &amp; Sky Palettes</div>
+            <div class="pillar-pill">⚡ Instant Visual Recommendations</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO PROGRESS STEPPER -->
+    <div class="studio-stepper-bar" id="studio-stepper">
+      <div class="container stepper-inner">
+        <span class="stepper-title">Your AI Design Studio</span>
+        <div class="stepper-steps">
+          <a href="#upload" class="step-pill active" id="step-pill-1">
+            <span class="step-check">1</span> Room Photo
+          </a>
+          <a href="#styles" class="step-pill" id="step-pill-2">
+            <span class="step-check">2</span> Interior Style
+          </a>
+          <a href="#furniture" class="step-pill" id="step-pill-3">
+            <span class="step-check">3</span> Keep Furniture
+          </a>
+          <a href="#budget" class="step-pill" id="step-pill-4">
+            <span class="step-check">4</span> Budget &amp; AI Plan
+          </a>
+        </div>
+        <button type="button" class="btn btn-primary btn-xs" id="stepper-generate-btn">Generate AI Plan ✨</button>
+      </div>
+    </div>
+
+    <!-- 3. UPLOAD ROOM IMAGE SECTION -->
+    <section id="upload" class="section studio-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Step 01 • Room Input</span>
+          <h2 class="section-title">Upload Your Room Image</h2>
+          <p class="section-desc">Drop a photo of your current room or load one of our sample spaces below for an instant demonstration.</p>
+        </div>
+
+        <div class="upload-layout">
+          <!-- Left: Dropzone & Sample Buttons -->
+          <div class="card upload-controls-card">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload room image by clicking or dragging">
+              <input type="file" id="room-file-input" accept="image/*" hidden />
+              <div class="dropzone-icon">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <h3>Drag &amp; drop your room photo</h3>
+              <p>Supports JPG, PNG, WEBP • Instant client-side preview</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="browse-file-btn">Browse from Device</button>
+            </div>
+
+            <div class="sample-rooms-box">
+              <div class="sample-label-row">
+                <span>Quick EDP Demo — Try a Sample Room:</span>
+                <button type="button" class="text-btn" id="clear-room-btn">Reset</button>
+              </div>
+              <div class="sample-buttons">
+                <button type="button" class="sample-chip active" data-sample="living">
+                  <img src="assets/sample-living-before.jpg" alt="" />
+                  <span>Plain Living Room</span>
+                </button>
+                <button type="button" class="sample-chip" data-sample="bedroom">
+                  <img src="assets/design-minimal-bedroom.jpg" alt="" />
+                  <span>Guest Bedroom</span>
+                </button>
+                <button type="button" class="sample-chip" data-sample="workspace">
+                  <img src="assets/design-luxury-workspace.jpg" alt="" />
+                  <span>Home Study</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="room-meta-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="room-type-select">Room Type</label>
+                  <select id="room-type-select" class="form-control">
+                    <option value="Living Room">Living Room</option>
+                    <option value="Bedroom">Bedroom</option>
+                    <option value="Dining Room">Dining &amp; Lounge</option>
+                    <option value="Home Office">Home Office / Study</option>
+                    <option value="Studio Apartment">Studio Apartment</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="room-lighting-select">Natural Lighting</label>
+                  <select id="room-lighting-select" class="form-control">
+                    <option value="Bright Daylight">Bright Daylight</option>
+                    <option value="Warm Afternoon Sun">Warm Afternoon Sun</option>
+                    <option value="Soft / Low Light">Soft / Low Light</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="room-notes-input">Design Goal / Notes (Optional)</label>
+                <input type="text" id="room-notes-input" class="form-control" placeholder="e.g., Make it feel brighter, add storage, keep reading corner..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Image Preview & AI Scan Readout -->
+          <div class="card upload-preview-card">
+            <div class="preview-topbar">
+              <div>
+                <span class="preview-badge" id="preview-source-badge">Sample Loaded: Plain Living Room</span>
+                <h3 id="preview-file-title">living-room-canvas.png</h3>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="run-scan-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+                Simulate AI Room Scan
+              </button>
+            </div>
+
+            <div class="room-preview-stage" id="room-preview-stage">
+              <img src="assets/sample-living-before.jpg" alt="Uploaded room preview" id="room-preview-img" />
+              <div class="scan-laser" id="scan-laser" aria-hidden="true"></div>
+              <div class="scan-overlay-grid" id="scan-overlay-grid" aria-hidden="true">
+                <span class="scan-tag tag-1">Window Light: Good</span>
+                <span class="scan-tag tag-2">Wall Zone: Paintable</span>
+                <span class="scan-tag tag-3">Floor Plane Mapped</span>
+              </div>
+            </div>
+
+            <div class="ai-scan-metrics" id="ai-scan-metrics">
+              <div class="scan-stat">
+                <span>Detected Space</span>
+                <strong id="scan-room-label">Living Room</strong>
+              </div>
+              <div class="scan-stat">
+                <span>Lighting Profile</span>
+                <strong id="scan-light-label">Bright Daylight</strong>
+              </div>
+              <div class="scan-stat">
+                <span>Palette Readiness</span>
+                <strong class="text-blue">Cream &amp; Sky Ready</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHOOSE INTERIOR STYLE SECTION -->
+    <section id="styles" class="section section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Step 02 • Aesthetic Direction</span>
+            <h2 class="section-title">Choose Your Interior Style</h2>
+            <p class="section-desc">Select an interior design language. Your choice dynamically shapes the AI palette, material picks, and cost estimate.</p>
+          </div>
+          <div class="selected-style-pill">
+            Active Style: <strong id="active-style-name">Scandinavian Coastal</strong>
+          </div>
+        </div>
+
+        <div class="styles-grid" id="styles-grid">
+          <!-- Populated dynamically by app.js for clean interactivity -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXISTING FURNITURE SELECTION SECTION -->
+    <section id="furniture" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Step 03 • Reuse &amp; Save</span>
+            <h2 class="section-title">Existing Furniture Selection</h2>
+            <p class="section-desc">Select the furniture you already own and want to keep. NESTIFY preserves these pieces in your layout and deducts replacement costs from your budget.</p>
+          </div>
+          <div class="kept-summary-card">
+            <div>
+              <span class="kept-count"><strong id="kept-count">2</strong> Items Kept</span>
+              <span class="kept-savings">Est. Savings: <strong id="kept-savings-amount">₹40,000</strong></span>
+            </div>
+            <div class="kept-quick-actions">
+              <button type="button" class="text-btn" id="select-preset-furniture">Preset Set</button>
+              <button type="button" class="text-btn" id="clear-furniture-btn">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="furniture-grid" id="furniture-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="custom-furniture-bar">
+          <div class="custom-furniture-input-wrap">
+            <input type="text" id="custom-furniture-input" class="form-control" placeholder="Own another item? e.g., Vintage Wooden Chest, Piano, Lounge Chair..." />
+            <button type="button" class="btn btn-secondary" id="add-custom-furniture-btn">+ Add Kept Item</button>
+          </div>
+          <div class="custom-chips" id="custom-furniture-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BUDGET PLANNER & AI RECOMMENDATION OUTPUT -->
+    <section id="budget" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Step 04 • Smart Cost Engine</span>
+          <h2 class="section-title">Interactive Budget Planner</h2>
+          <p class="section-desc">Adjust your target budget, room dimensions, and finish tier. Watch NESTIFY optimize your spending around kept furniture in real time.</p>
+        </div>
+
+        <div class="budget-grid">
+          <!-- Left: Controls -->
+          <div class="card budget-controls-card">
+            <div class="budget-control-group">
+              <div class="control-label-row">
+                <label for="target-budget-range">Target Makeover Budget</label>
+                <div class="budget-number-wrap">
+                  <span class="currency-symbol" id="budget-currency-sym">₹</span>
+                  <input type="number" id="target-budget-input" class="budget-num-input" value="110000" min="15000" max="500000" step="5000" />
+                </div>
+              </div>
+              <input type="range" id="target-budget-range" class="styled-range" min="15000" max="500000" step="5000" value="110000" />
+              <div class="range-marks">
+                <span id="budget-min-label">₹15,000</span>
+                <span id="budget-mid-label">₹2,50,000</span>
+                <span id="budget-max-label">₹5,00,000</span>
+              </div>
+            </div>
+
+            <div class="budget-control-group">
+              <div class="control-label-row">
+                <label for="room-size-range">Room Area (Sq. Ft.)</label>
+                <strong class="value-badge" id="room-size-display">220 sq.ft.</strong>
+              </div>
+              <input type="range" id="room-size-range" class="styled-range" min="100" max="600" step="10" value="220" />
+              <div class="range-marks">
+                <span>100 sq.ft.</span>
+                <span>350 sq.ft.</span>
+                <span>600 sq.ft.</span>
+              </div>
+            </div>
+
+            <div class="budget-control-group">
+              <label class="block-label">Material &amp; Finish Tier</label>
+              <div class="tier-selector" role="radiogroup" aria-label="Finish Quality Tier">
+                <button type="button" class="tier-btn" data-tier="essential">
+                  <strong>Essential</strong>
+                  <span>Smart Budget</span>
+                </button>
+                <button type="button" class="tier-btn active" data-tier="balanced">
+                  <strong>Balanced</strong>
+                  <span>Best Value</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="luxury">
+                  <strong>Signature</strong>
+                  <span>Premium Finish</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="budget-toggles">
+              <label class="toggle-item">
+                <input type="checkbox" id="toggle-paint" checked />
+                <span class="toggle-ui"></span>
+                <span>Include Cream &amp; Sky Wall Painting</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="toggle-lighting" checked />
+                <span class="toggle-ui"></span>
+                <span>Include Ambient Smart Lighting</span>
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg btn-full" id="generate-ai-plan-btn">
+              ✨ Generate AI Design Plan
+            </button>
+          </div>
+
+          <!-- Right: Live Breakdown -->
+          <div class="card budget-breakdown-card">
+            <div class="breakdown-header">
+              <div>
+                <span class="mini-label">Estimated Makeover Cost</span>
+                <div class="total-cost-row">
+                  <strong class="total-cost-figure" id="estimated-total-cost">₹86,400</strong>
+                  <span class="budget-status-pill status-good" id="budget-status-pill">✅ Within Budget</span>
+                </div>
+              </div>
+              <div class="savings-badge-box">
+                <span>Saved by Keeping Furniture</span>
+                <strong id="budget-saved-display">₹40,000</strong>
+              </div>
+            </div>
+
+            <!-- Visual Allocation Bar -->
+            <div class="allocation-bar-wrap">
+              <div class="allocation-bar" id="allocation-bar"></div>
+            </div>
+
+            <ul class="breakdown-list" id="breakdown-list">
+              <!-- Populated dynamically by app.js -->
+            </ul>
+
+            <div class="ai-budget-tip" id="ai-budget-tip">
+              <strong>💡 NESTIFY Cost Insight:</strong> Keeping your Sofa &amp; Coffee Table saves 31% of a standard Living Room makeover, freeing budget for layered cream textiles and warm pendant lighting.
+            </div>
+          </div>
+        </div>
+
+        <!-- AI DESIGN RECOMMENDATIONS OUTPUT PANEL -->
+        <div class="ai-output-panel" id="ai-output-panel">
+          <!-- Loading State -->
+          <div class="ai-loader" id="ai-loader" hidden>
+            <div class="spinner-ring"></div>
+            <h3>NESTIFY AI is composing your personalized room plan...</h3>
+            <p id="ai-loader-step">Analyzing room lighting &amp; spatial layout...</p>
+          </div>
+
+          <!-- Result Content -->
+          <div class="ai-result-card" id="ai-result-card">
+            <div class="ai-result-header">
+              <div>
+                <span class="pill-badge">✨ Personalized AI Recommendation</span>
+                <h3 id="ai-result-title">Scandinavian Coastal Living Room Makeover</h3>
+                <p id="ai-result-subtitle">Tailored for a 220 sq.ft. Bright Daylight space • Keeping 2 existing pieces • Total: ₹86,400</p>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="save-concept-btn">♡ Save Concept</button>
+                <button type="button" class="btn btn-outline btn-sm" id="print-plan-btn">Print Brief</button>
+              </div>
+            </div>
+
+            <div class="ai-result-grid">
+              <!-- Visual Preview Comparison -->
+              <div class="ai-visual-box">
+                <div class="dual-preview">
+                  <figure class="preview-fig">
+                    <span class="fig-badge">Your Room</span>
+                    <img src="assets/sample-living-before.jpg" alt="Original uploaded room" id="result-before-img" />
+                  </figure>
+                  <figure class="preview-fig after-fig">
+                    <span class="fig-badge badge-blue">AI Concept Preview</span>
+                    <img src="assets/design-scandi-living.jpg" alt="AI Recommended Room Design" id="result-after-img" />
+                  </figure>
+                </div>
+
+                <div class="palette-strip">
+                  <span class="palette-title">Recommended Palette (Click swatch to copy hex):</span>
+                  <div class="swatch-row" id="result-palette-swatches"></div>
+                </div>
+              </div>
+
+              <!-- Recommendations & Shopping Plan -->
+              <div class="ai-details-box">
+                <div class="detail-block">
+                  <h4>Kept Furniture Integration</h4>
+                  <div class="kept-tags-list" id="result-kept-tags"></div>
+                </div>
+
+                <div class="detail-block">
+                  <h4>Recommended New Additions (Budget-Matched)</h4>
+                  <ul class="rec-items-list" id="result-rec-items"></ul>
+                </div>
+
+                <div class="detail-block">
+                  <h4>AI Spatial &amp; Styling Notes</h4>
+                  <ul class="ai-notes-list" id="result-ai-notes"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EXPLORE DESIGNS GALLERY SECTION -->
+    <section id="explore" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Inspiration Gallery</span>
+            <h2 class="section-title">Explore AI Interior Designs</h2>
+            <p class="section-desc">Browse curated cream, white, and light-blue concepts generated by NESTIFY. Click any design to inspect its cost breakdown or load it into your studio.</p>
+          </div>
+          <div class="explore-search-wrap">
+            <input type="search" id="explore-search" class="form-control" placeholder="Search styles, rooms, or items..." />
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="explore-filters">
+            <button type="button" class="filter-pill active" data-filter="All">All Rooms</button>
+            <button type="button" class="filter-pill" data-filter="Living Room">Living Room</button>
+            <button type="button" class="filter-pill" data-filter="Bedroom">Bedroom</button>
+            <button type="button" class="filter-pill" data-filter="Dining Room">Dining</button>
+            <button type="button" class="filter-pill" data-filter="Home Office">Workspace</button>
+            <button type="button" class="filter-pill" data-filter="Saved">Saved ♥ (<span id="saved-count-badge">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="explore-grid" id="explore-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT US SECTION -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info-col">
+            <span class="section-eyebrow">Connect With NESTIFY</span>
+            <h2 class="section-title">Book a Prototype Demo or Share Feedback</h2>
+            <p class="section-desc">
+              Presenting NESTIFY for our College Entrepreneurship Development Program (EDP). Have questions about our AI workflow, partnerships, or startup roadmap? Reach out below.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-mini-card">
+                <span class="c-icon">📍</span>
+                <div>
+                  <strong>Startup Innovation Cell</strong>
+                  <p>College EDP Showcase • Design &amp; Tech Track</p>
+                </div>
+              </div>
+              <div class="contact-mini-card">
+                <span class="c-icon">✉️</span>
+                <div>
+                  <strong>Email Us</strong>
+                  <p>hello@nestify-studio.demo</p>
+                </div>
+              </div>
+              <div class="contact-mini-card">
+                <span class="c-icon">⚡</span>
+                <div>
+                  <strong>Prototype Mode</strong>
+                  <p>100% Client-Side Frontend Simulation (No Backend)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-box">
+              <h4>Quick EDP Presentation FAQ</h4>
+              <details open>
+                <summary>How does NESTIFY keep existing furniture?</summary>
+                <p>Users select furniture they already own in Step 3. Our cost engine deducts those items and generates colour/decor suggestions that harmonize with them.</p>
+              </details>
+              <details>
+                <summary>Is any data sent to an external server?</summary>
+                <p>No. This college EDP prototype runs completely in your browser using HTML, CSS, and JavaScript, keeping uploaded room previews local.</p>
+              </details>
+              <details>
+                <summary>Can we test different budgets live?</summary>
+                <p>Yes! Drag the budget slider or switch between INR (₹) and USD ($) in the top bar to see instant cost &amp; recommendation updates.</p>
+              </details>
+            </div>
+          </div>
+
+          <div class="card contact-form-card">
+            <h3>Send a Message / Request Consultation</h3>
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contact-name">Full Name *</label>
+                <input type="text" id="contact-name" class="form-control" placeholder="e.g., Aarav Sharma" required />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="contact-email">Email Address *</label>
+                  <input type="email" id="contact-email" class="form-control" placeholder="name@example.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="contact-room">Room Focus</label>
+                  <select id="contact-room" class="form-control">
+                    <option value="Living Room">Living Room</option>
+                    <option value="Bedroom">Bedroom</option>
+                    <option value="Full Apartment">Full Apartment</option>
+                    <option value="EDP Partnership / Jury">EDP Jury / Investor Inquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Your Message *</label>
+                <textarea id="contact-message" rows="4" class="form-control" placeholder="Tell us about your room, budget, or feedback on NESTIFY..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-full">Send Message</button>
+
+              <div class="form-success-banner" id="contact-success-banner" hidden>
+                <strong>✅ Message Received!</strong> Thank you for connecting with NESTIFY. In a live production release, our design concierge would respond within 24 hours.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <path d="M4 13.5L14 5L24 13.5V23.5C24 24.3284 23.3284 25 22.5 25H5.5C4.67157 25 4 24.3284 4 23.5V13.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M14 11L15.3 14.2L18.5 15.5L15.3 16.8L14 20L12.7 16.8L9.5 15.5L12.7 14.2L14 11Z" fill="#5FA8D3" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>NESTIFY</strong>
+            <small>AI-Powered Interior Design</small>
+          </span>
+        </div>
+        <p>Designing serene cream, white, and light-blue spaces around the furniture you already own. Built as a frontend College EDP Startup Prototype.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Studio</h4>
+          <a href="#upload">Upload Room</a>
+          <a href="#styles">Interior Styles</a>
+          <a href="#furniture">Existing Furniture</a>
+          <a href="#budget">Budget Planner</a>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#explore">Design Gallery</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="footer-demo-box">
+        <h4>Presentation Controls</h4>
+        <p>Need a fresh start between demos?</p>
+        <button type="button" class="btn btn-outline btn-sm" id="reset-prototype-btn">Reset All Demo Inputs</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 NESTIFY Startup Project • College EDP Frontend Prototype</span>
+      <span>HTML5 • CSS3 • Vanilla JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- DESIGN DETAIL MODAL -->
+  <div class="modal-backdrop" id="design-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
